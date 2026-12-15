@@ -71,7 +71,8 @@ function RecordResources({ record }: { record: ArchiveRecord }) {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug: routeSlug } = await params;
+  const slug = routeSlug.normalize("NFKC");
   const record = await getRecordBySlug(slug);
   if (!record) return { title: "기록을 찾을 수 없습니다" };
   return {
@@ -89,13 +90,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function ArticlePage({ params }: PageProps) {
-  const { slug } = await params;
+  const { slug: routeSlug } = await params;
+  const slug = routeSlug.normalize("NFKC");
+  console.info("[article] resolving route slug", { slug });
+  const record = await getRecordBySlug(slug);
+  console.info("[article] Supabase slug lookup", { slug, found: Boolean(record) });
+  if (!record) notFound();
+
   const records = (await getRecords()).sort((a, b) => b.date.localeCompare(a.date));
-  const index = records.findIndex((item) => item.slug === slug);
-  if (index < 0) notFound();
-  const record = records[index];
-  const newer = records[index - 1];
-  const older = records[index + 1];
+  const index = records.findIndex((item) => item.id === record.id);
+  const newer = index > 0 ? records[index - 1] : undefined;
+  const older = index >= 0 ? records[index + 1] : undefined;
 
   return (
     <article className="article-page">
