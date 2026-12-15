@@ -5,13 +5,27 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUpRight, Image as ImageIcon } from "lucide-react";
 import { MarkdownContent } from "@/components/markdown-content";
-import { getRecordBySlug, getRecords } from "@/lib/records";
+import { getRecords } from "@/lib/records";
 import { formatDate } from "@/lib/record-types";
 import { withBasePath } from "@/lib/site-path";
 import type { ArchiveRecord } from "@/lib/record-types";
 
 type PageProps = { params: Promise<{ slug: string }> };
 export const dynamic = "force-dynamic";
+
+function canonicalizeSlug(value: string) {
+  const normalized = value.normalize("NFKC");
+  try {
+    return decodeURIComponent(normalized).normalize("NFKC");
+  } catch {
+    return normalized;
+  }
+}
+
+function findRecordByRouteSlug(records: ArchiveRecord[], routeSlug: string) {
+  const canonicalRouteSlug = canonicalizeSlug(routeSlug);
+  return records.find((record) => canonicalizeSlug(record.slug) === canonicalRouteSlug) ?? null;
+}
 
 function DetailSection({
   title,
@@ -71,9 +85,8 @@ function RecordResources({ record }: { record: ArchiveRecord }) {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug: routeSlug } = await params;
-  const slug = routeSlug.normalize("NFKC");
-  const record = await getRecordBySlug(slug);
+  const { slug } = await params;
+  const record = findRecordByRouteSlug(await getRecords(), slug);
   if (!record) return { title: "기록을 찾을 수 없습니다" };
   return {
     title: record.title,
@@ -90,14 +103,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function ArticlePage({ params }: PageProps) {
-  const { slug: routeSlug } = await params;
-  const slug = routeSlug.normalize("NFKC");
-  console.info("[article] resolving route slug", { slug });
-  const record = await getRecordBySlug(slug);
-  console.info("[article] Supabase slug lookup", { slug, found: Boolean(record) });
+  const { slug } = await params;
+  const records = await getRecords();
+  const record = findRecordByRouteSlug(records, slug);
+  console.info("[article] Supabase record lookup", {
+    routeSlug: slug,
+    normalizedSlug: canonicalizeSlug(slug),
+    found: Boolean(record),
+  });
   if (!record) notFound();
 
-  const records = (await getRecords()).sort((a, b) => b.date.localeCompare(a.date));
+  records.sort((a, b) => b.date.localeCompare(a.date));
   const index = records.findIndex((item) => item.id === record.id);
   const newer = index > 0 ? records[index - 1] : undefined;
   const older = index >= 0 ? records[index + 1] : undefined;
