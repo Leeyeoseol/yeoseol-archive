@@ -50,7 +50,7 @@ gallery:
 ![화면 설명](/images/posts/staycheck/screen1.png)
 ```
 
-카테고리는 `Development`, `Design`, `Project`, `Study`, `Life`, `ETC` 중 하나를 사용합니다. 대표 이미지, 본문 이미지, 갤러리 이미지는 `public/images/posts/<slug>/`에, 첨부 파일은 `public/files/posts/<slug>/`에 둡니다. 관련 링크 제목은 GitHub, Demo, Figma, Velog, Portfolio, Other 등 자유롭게 지정할 수 있습니다.
+카테고리는 `Development`, `Design`, `Project`, `Study`, `Life`, `Activity`, `Award`, `ETC` 중 하나를 사용합니다. 대표 이미지, 본문 이미지, 갤러리 이미지는 `public/images/posts/<slug>/`에, 첨부 파일은 `public/files/posts/<slug>/`에 둡니다. 관련 링크 제목은 GitHub, Demo, Figma, Velog, Portfolio, Other 등 자유롭게 지정할 수 있습니다.
 
 `npm run build`로 `out/` 정적 사이트를 생성하고 `npm run lint`로 린트를 실행합니다. Markdown 기록은 빌드 시 HTML로 생성되므로 Pages 서버에 Node.js나 파일 시스템 접근이 필요하지 않습니다.
 

@@ -94,12 +94,12 @@ function parseRecord(source: string, filename: string): ArchiveRecord {
   }
 
   const links: RecordLink[] = asRecordList(data.links, (entry) => ({
-    title: asString(entry.title, "links[].title", filename),
+    title: asString(entry.title ?? entry.name, "links[].title", filename),
     url: parseLink(entry.url, filename),
   }));
   const files: RecordFile[] = asRecordList(data.files, (entry) => ({
     name: asString(entry.name, "files[].name", filename),
-    url: publicPath(entry.url, "files[].url", filename),
+    url: publicPath(entry.url ?? entry.path, "files[].url", filename),
   }));
   const gallery: GalleryImage[] = Array.isArray(data.gallery)
     ? data.gallery.map((image: unknown) => {
@@ -109,8 +109,12 @@ function parseRecord(source: string, filename: string): ArchiveRecord {
         }
         const entry = image as Record<string, unknown>;
         return {
-          src: publicPath(entry.src, "gallery[].src", filename),
-          alt: typeof entry.alt === "string" ? entry.alt : "",
+          src: publicPath(entry.src ?? entry.image, "gallery[].src", filename),
+          alt: typeof entry.alt === "string"
+            ? entry.alt
+            : typeof entry.caption === "string"
+              ? entry.caption
+              : "",
         };
       })
     : [];

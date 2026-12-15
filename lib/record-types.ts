@@ -4,6 +4,8 @@ export const categories = [
   "Project",
   "Study",
   "Life",
+  "Activity",
+  "Award",
   "ETC",
 ] as const;
 
