@@ -284,10 +284,17 @@ button { color: inherit; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .record-form > .primary-button { justify-self: start; }
 .admin-record-list { border-top: 1px solid var(--line); }
+.admin-form-heading, .admin-record-list-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.admin-form-heading { padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.admin-form-heading .eyebrow { margin: 0 0 4px; }
+.admin-form-heading h2, .admin-record-list-heading h2 { margin: 0; font-size: 15px; font-weight: 560; letter-spacing: -.025em; }
+.admin-record-list-heading { padding: 22px 0 13px; }
+.admin-record-list-heading > span { color: var(--muted); font-size: 10px; }
 .admin-record { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .admin-record-edit { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; border: 0; background: transparent; text-align: left; cursor: pointer; }
 .admin-record-edit span { color: var(--muted); font-size: 10px; }
 .admin-record-edit strong { font-size: 13px; font-weight: 550; }
+.admin-record-edit.is-selected strong { color: var(--accent); }
 .admin-file-name { max-width: 48%; overflow: hidden; color: var(--muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
 .delete-button { width: 34px; height: 34px; border-radius: 8px; color: var(--muted); }
 .delete-button:hover { background: var(--subtle); color: #c83d42; }

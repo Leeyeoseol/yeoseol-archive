@@ -124,7 +124,8 @@ function createMarkdown(draft: RecordDraft) {
 
 export function AdminRecordEditor({ records }: { records: ArchiveRecord[] }) {
   const [draft, setDraft] = useState<RecordDraft>(blankDraft);
-  const [editing, setEditing] = useState(false);
+  const [editorOpen, setEditorOpen] = useState(false);
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const [status, setStatus] = useState("");
 
   function downloadRecord(event: FormEvent<HTMLFormElement>) {
@@ -146,7 +147,10 @@ export function AdminRecordEditor({ records }: { records: ArchiveRecord[] }) {
       anchor.click();
       anchor.remove();
       window.setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
-      setStatus(`content/posts/${filename}.md 파일을 다운로드했습니다. 해당 경로에 추가한 뒤 Git에 커밋해 주세요.`);
+      const filePath = `content/posts/${filename}.md`;
+      setStatus(draft.slug
+        ? `${filePath} 수정본을 다운로드했습니다. 기존 파일을 교체한 뒤 Git에 커밋해 주세요.`
+        : `${filePath} 파일을 다운로드했습니다. 해당 경로에 추가한 뒤 Git에 커밋해 주세요.`);
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Markdown 파일을 만들지 못했습니다.");
     }
@@ -154,22 +158,43 @@ export function AdminRecordEditor({ records }: { records: ArchiveRecord[] }) {
 
   function startNewRecord() {
     setDraft(blankDraft());
-    setEditing(true);
+    setSelectedSlug(null);
+    setEditorOpen(true);
     setStatus("");
+  }
+
+  function editRecord(record: ArchiveRecord) {
+    setDraft(draftFromRecord(record));
+    setSelectedSlug(record.slug);
+    setEditorOpen(true);
+    setStatus("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function closeEditor() {
+    setEditorOpen(false);
+    setSelectedSlug(null);
   }
 
   return (
     <div className="admin-editor">
       <div className="admin-toolbar">
         <button className="primary-button new-record-button" type="button" onClick={startNewRecord}>
-          <Plus size={16} />New Record
+          <Plus size={16} />새 글 작성
         </button>
         <span className="admin-mode-note">Markdown 파일로 기록을 관리합니다</span>
       </div>
       {status && <p className="status-message" role="status">{status}</p>}
 
-      {editing && (
+      {editorOpen && (
         <form className="record-form" onSubmit={downloadRecord}>
+          <div className="admin-form-heading">
+            <div>
+              <p className="eyebrow">{selectedSlug ? "EDIT RECORD" : "NEW RECORD"}</p>
+              <h2>{selectedSlug ? "기록 수정" : "새 기록 작성"}</h2>
+            </div>
+            {selectedSlug && <span className="admin-file-name">{selectedSlug}.md</span>}
+          </div>
           <label>제목<input required value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} /></label>
           <div className="form-grid">
             <label>날짜<input required type="date" value={draft.date} onChange={(event) => setDraft({ ...draft, date: event.target.value })} /></label>
@@ -191,16 +216,27 @@ export function AdminRecordEditor({ records }: { records: ArchiveRecord[] }) {
           <label>갤러리 이미지 <span className="field-hint">한 줄에 public 경로 | 설명</span><textarea rows={3} value={draft.galleryText} onChange={(event) => setDraft({ ...draft, galleryText: event.target.value })} placeholder="경로에 | 설명은 선택" /></label>
           <label>본문 <span className="field-hint">Markdown 지원 · 이미지 예: ![화면 설명](/images/posts/project/screen1.png)</span><textarea required rows={15} value={draft.content} onChange={(event) => setDraft({ ...draft, content: event.target.value })} /></label>
           <div className="form-actions">
-            <button className="primary-button" type="submit"><Download size={16} />Markdown 다운로드</button>
-            <button className="text-button" type="button" onClick={() => setEditing(false)}>닫기</button>
+            <button className="primary-button" type="submit">
+              <Download size={16} />{selectedSlug ? "수정된 Markdown 다운로드" : "Markdown 다운로드"}
+            </button>
+            <button className="text-button" type="button" onClick={closeEditor}>닫기</button>
           </div>
         </form>
       )}
 
+      <div className="admin-record-list-heading">
+        <h2>기존 기록</h2>
+        <span>{records.length}개</span>
+      </div>
       <div className="admin-record-list">
         {records.map((record) => (
           <div className="admin-record" key={record.slug}>
-            <button type="button" className="admin-record-edit" onClick={() => { setDraft(draftFromRecord(record)); setEditing(true); setStatus(""); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
+            <button
+              type="button"
+              className={`admin-record-edit${selectedSlug === record.slug ? " is-selected" : ""}`}
+              aria-pressed={selectedSlug === record.slug}
+              onClick={() => editRecord(record)}
+            >
               <span>{record.date} · {record.category}</span><strong>{record.title}</strong>
             </button>
             <span className="admin-file-name">{record.slug}.md</span>
