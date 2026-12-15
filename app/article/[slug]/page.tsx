@@ -3,15 +3,15 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUpRight, Image as ImageIcon } from "lucide-react";
 import { MarkdownContent } from "@/components/markdown-content";
-import { getRecords } from "@/lib/records";
+import { getRecordBySlug, getRecords } from "@/lib/records";
 import { formatDate } from "@/lib/record-types";
 import { withBasePath } from "@/lib/site-path";
 import type { ArchiveRecord } from "@/lib/record-types";
 
 type PageProps = { params: Promise<{ slug: string }> };
-export const dynamicParams = false;
+export const dynamic = "force-dynamic";
 
 function DetailSection({
   title,
@@ -70,15 +70,9 @@ function RecordResources({ record }: { record: ArchiveRecord }) {
   );
 }
 
-export async function generateStaticParams() {
-  const records = await getRecords();
-  return records.map((record) => ({ slug: record.slug }));
-}
-
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const records = await getRecords();
-  const record = records.find((item) => item.slug === slug);
+  const record = await getRecordBySlug(slug);
   if (!record) return { title: "기록을 찾을 수 없습니다" };
   return {
     title: record.title,
@@ -111,7 +105,9 @@ export default async function ArticlePage({ params }: PageProps) {
         <h1>{record.title}</h1>
         {record.category !== "Project" && <p className="article-excerpt">{record.excerpt}</p>}
         <div className="article-tags">{record.tags.map((tag) => <Link key={tag} href={`/archive?tag=${encodeURIComponent(tag)}#archive`}>#{tag}</Link>)}</div>
-        {record.thumbnail && <Image className="article-cover" src={withBasePath(record.thumbnail)} alt={`${record.title} 대표 이미지`} width={1200} height={800} unoptimized />}
+        {record.thumbnail
+          ? <Image className="article-cover" src={withBasePath(record.thumbnail)} alt={`${record.title} 대표 이미지`} width={1200} height={800} unoptimized />
+          : <div className="article-cover-placeholder" role="img" aria-label="대표 이미지 없음"><ImageIcon size={20} /><span>NO COVER IMAGE</span></div>}
       </header>
       {record.category === "Project" && (
         <DetailSection title="Project Overview">

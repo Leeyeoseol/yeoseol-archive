@@ -157,6 +157,9 @@ button { color: inherit; }
 .year-group[id] { scroll-margin-top: 30px; }
 .year-records { border-top: 1px solid var(--line); }
 .record-row { display: grid; grid-template-columns: 51px minmax(0,1fr) 76px; gap: 17px; align-items: start; padding: 19px 0 17px; border-bottom: 1px solid var(--line); }
+.record-main.has-thumbnail { display: grid; grid-template-columns: 72px minmax(0,1fr); align-items: start; gap: 13px; }
+.record-thumbnail, .record-thumbnail-placeholder { width: 72px; height: 54px; object-fit: cover; border: 1px solid var(--line); border-radius: 8px; }
+.record-thumbnail-placeholder { display: grid; place-items: center; background: var(--subtle); color: #b7b7bd; }
 .record-date { padding-top: 2px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .record-title { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 550; letter-spacing: -.025em; transition: color .18s; }
 .record-title:hover { color: var(--accent); }
@@ -263,11 +266,11 @@ button { color: inherit; }
 .admin-heading h1 { font-size: 48px; }
 .admin-auth-card { max-width: 360px; padding: 22px 0; border-top: 1px solid var(--line); }
 .admin-auth-card > p:first-child { margin: 0 0 17px; color: var(--muted); font-size: 12px; }
+.admin-login-form { display: grid; gap: 13px; }
+.admin-login-form label { display: grid; gap: 6px; color: var(--muted); font-size: 11px; }
+.admin-login-form input { width: 100%; min-height: 40px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; outline: 0; background: var(--bg); color: var(--fg); font-size: 12px; }
+.admin-login-form input:focus { border-color: #9dc9f7; }
 .admin-auth-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11px; }
-.admin-password-form { display: flex; align-items: center; gap: 9px; }
-.admin-password-form input { flex: 1; min-width: 0; height: 42px; padding: 0 11px; border: 1px solid var(--line); border-radius: 9px; outline: 0; background: var(--bg); color: var(--fg); font-size: 13px; }
-.admin-password-form input:focus { border-color: #9dc9f7; }
-.admin-password-form .primary-button { flex: 0 0 auto; }
 .text-button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 0; border: 0; background: transparent; color: var(--muted); font-size: 11px; cursor: pointer; }
 .text-button:hover { color: var(--fg); }
 .status-message { margin: 0 0 15px; font-size: 12px; }
@@ -295,6 +298,55 @@ button { color: inherit; }
 .admin-record-edit span { color: var(--muted); font-size: 10px; }
 .admin-record-edit strong { font-size: 13px; font-weight: 550; }
 .admin-record-edit.is-selected strong { color: var(--accent); }
+.cms-record-actions { display: flex; align-items: center; gap: 6px; }
+.cms-form { max-width: 100%; }
+.cms-form > label { margin-top: 2px; }
+.cms-form > label input[type="file"] { padding: 7px; }
+.upload-field { display: flex !important; align-items: center; gap: 9px !important; color: var(--muted); }
+.upload-field input { flex: 1; }
+.asset-upload-section { display: grid; gap: 9px; }
+.asset-upload-heading { font-size: 11px; font-weight: 550; }
+.asset-upload-zone { position: relative; display: grid; min-height: 154px; place-content: center; justify-items: center; gap: 8px; padding: 18px; overflow: hidden; border: 1px dashed var(--line); border-radius: 12px; background: var(--subtle); color: var(--muted); text-align: center; cursor: pointer; transition: border-color .18s, background .18s; }
+.asset-upload-zone:hover, .asset-upload-zone.is-dragging { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 5%, var(--subtle)); }
+.asset-upload-zone:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.asset-upload-zone strong { color: var(--ink); font-size: 12px; font-weight: 550; }
+.asset-upload-zone > span:last-child { font-size: 10px; }
+.asset-upload-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+.thumbnail-upload-zone.has-thumbnail { min-height: auto; padding: 12px; }
+.asset-upload-icon { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--accent); }
+.admin-thumbnail-preview { width: min(100%, 520px); max-height: 320px; height: auto; object-fit: contain; border: 1px solid var(--line); border-radius: 10px; }
+.admin-thumbnail-empty { width: min(100%, 520px); min-height: 100px; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: 11px; }
+.article-cover-placeholder { width: 100%; aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 24px; border: 1px dashed var(--line); border-radius: 12px; background: var(--subtle); color: var(--muted); }
+.article-cover-placeholder span { font-size: 9px; letter-spacing: 1.2px; }
+.asset-selected-row { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 10px; }
+.asset-selected-name { flex: 1; min-width: 0; overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.asset-action-button { padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
+.asset-action-button:hover { border-color: var(--accent); color: var(--accent); }
+.asset-remove-button { color: #c83d42; }
+.thumbnail-url-field { display: grid; gap: 6px; color: var(--muted); font-size: 10px; }
+.upload-feedback { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 10px; }
+.upload-feedback progress, .asset-upload-item progress { flex: 1; width: auto; height: 5px; accent-color: var(--accent); }
+.upload-feedback.is-complete { color: #21834a; }
+.upload-feedback.is-error, .asset-upload-item.is-error { color: #c83d42; }
+.asset-upload-item { display: grid; grid-template-columns: minmax(0,1fr) 100px auto; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+.asset-upload-item-name { display: inline-flex; min-width: 0; align-items: center; gap: 7px; overflow: hidden; color: var(--fg); text-overflow: ellipsis; white-space: nowrap; }
+.asset-upload-item-error { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.cms-asset-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 11px; }
+.cms-asset-row a { display: inline-flex; align-items: center; gap: 7px; overflow-wrap: anywhere; }
+.markdown-editor-heading { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 550; }
+.markdown-editor-heading label:first-child { display: grid; gap: 4px; }
+.upload-inline { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); cursor: pointer; }
+.upload-inline input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+.markdown-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 560px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.markdown-workspace > textarea { width: 100%; min-height: 560px; padding: 16px; border: 0; border-right: 1px solid var(--line); border-radius: 0; resize: vertical; font-size: 13px; }
+.markdown-preview { min-width: 0; padding: 13px; overflow-wrap: anywhere; }
+.markdown-preview .prose { width: 100%; max-width: none; padding: 0; font-size: 12px; }
+.markdown-preview .prose h1 { font-size: 25px; }
+.markdown-preview .prose h2 { font-size: 20px; }
+.cms-optional-fields { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cms-optional-fields > summary { display: flex; align-items: center; gap: 8px; padding: 14px 0; cursor: pointer; font-size: 12px; font-weight: 550; list-style-position: inside; }
+.cms-optional-fields > summary span { color: var(--muted); font-size: 10px; font-weight: 400; }
+.cms-optional-content { display: grid; gap: 14px; padding: 4px 0 18px; }
 .admin-file-name { max-width: 48%; overflow: hidden; color: var(--muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
 .delete-button { width: 34px; height: 34px; border-radius: 8px; color: var(--muted); }
 .delete-button:hover { background: var(--subtle); color: #c83d42; }
@@ -330,6 +382,8 @@ button { color: inherit; }
   .archive-section { padding-top: 47px; }
   .year-group { grid-template-columns: 48px minmax(0,1fr); gap: 10px; }
   .record-row { grid-template-columns: 42px minmax(0,1fr); gap: 9px; }
+  .record-main.has-thumbnail { grid-template-columns: 58px minmax(0,1fr); gap: 9px; }
+  .record-thumbnail, .record-thumbnail-placeholder { width: 58px; height: 48px; }
   .row-full-date { display: none; }
   .record-title { flex-wrap: wrap; font-size: 14px; }
   .record-excerpt { font-size: 10px; }
@@ -367,6 +421,8 @@ button { color: inherit; }
   .simple-list a { grid-template-columns: 73px minmax(0,1fr) 18px; gap: 8px; }
   .form-grid { grid-template-columns: 1fr; }
   .record-form { padding: 15px; }
+  .markdown-workspace { grid-template-columns: 1fr; }
+  .markdown-workspace > textarea { border-right: 0; border-bottom: 1px solid var(--line); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getRecords } from "@/lib/records";
 import { siteUrl } from "@/lib/site-path";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const records = await getRecords();

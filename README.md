@@ -1,71 +1,56 @@
 # Record Archive
 
-Next.js App Router와 TypeScript로 만든 Markdown 기반 개인 기록 아카이브입니다. 화면은 기존 미니멀한 타임라인을 유지하고, 기록은 `content/posts/`의 Markdown 파일로 관리합니다.
+개발 과정과 프로젝트 기록을 아카이빙하는 Next.js App Router 웹사이트입니다. 공개 페이지와 기존 디자인은 유지하며, 게시글·이미지·첨부 파일은 Supabase에서 관리합니다.
 
-## 실행
+## 기술 구성
 
-1. Node.js 20.9 이상을 설치하고 `npm install`을 실행합니다.
-2. `.env.example`을 `.env.local`로 복사하고 `NEXT_PUBLIC_SITE_URL`을 설정합니다.
-3. `npm run dev`로 개발 서버를 실행합니다.
+- Next.js App Router, TypeScript
+- Supabase Database, Auth, Storage
+- React Markdown, rehype-highlight
+- Vercel 런타임 배포
 
-## 기록 추가 및 수정
+## 로컬 실행
 
-`/admin`에서 **New Record**를 선택해 내용을 입력한 뒤 Markdown 다운로드를 누릅니다. 다운로드한 파일을 `content/posts/`에 넣고 Git에 커밋하면 기록이 사이트에 반영됩니다. 기존 기록을 눌러 수정할 때도 동일하게 파일을 내려받아 기존 Markdown을 교체합니다. 이 도구는 서버에 파일을 쓰거나 데이터베이스를 호출하지 않습니다.
+1. Node.js 20.9 이상을 설치하고 `npm ci`를 실행합니다.
+2. `.env.example`을 `.env.local`로 복사합니다.
+3. Supabase 프로젝트의 Project URL과 anon/publishable key를 환경 변수에 설정합니다.
+4. Supabase SQL Editor에서 `supabase/schema.sql`을 실행합니다.
+5. Supabase Authentication에서 관리자 이메일 계정을 생성하거나 초대합니다.
+6. 생성된 계정의 UUID를 `public.admin_users`에 등록합니다.
 
-파일명은 `YYYY-MM-DD-title.md` 형식을 권장합니다. Front Matter 예시:
-
-```yaml
----
-title: "StayCheck 개발 기록"
-date: "2026-12-11"
-category: "Project"
-tags:
-  - Flutter
-  - UI
-  - App
-thumbnail: "/images/posts/staycheck/thumbnail.png"
-role: "Frontend 개발"
-techStack:
-  - Flutter
-  - Dart
-period: "2026.10 — 2026.12"
-overview: "프로젝트 소개"
-developmentProcess: "기획부터 배포까지의 개발 과정."
-result: "프로젝트 결과"
-links:
-  - title: "GitHub"
-    url: "https://github.com/example"
-  - title: "Demo"
-    url: "https://example.com"
-files:
-  - name: "StayCheck 발표자료.pdf"
-    url: "/files/posts/staycheck/presentation.pdf"
-gallery:
-  - src: "/images/posts/staycheck/screen1.png"
-    alt: "메인 화면"
----
-
-본문은 Markdown으로 작성합니다.
-
-![화면 설명](/images/posts/staycheck/screen1.png)
+```sql
+insert into public.admin_users (user_id)
+select id from auth.users where email = 'admin@example.com';
 ```
 
-카테고리는 `Development`, `Design`, `Project`, `Study`, `Life`, `Activity`, `Award`, `ETC` 중 하나를 사용합니다. 대표 이미지, 본문 이미지, 갤러리 이미지는 `public/images/posts/<slug>/`에, 첨부 파일은 `public/files/posts/<slug>/`에 둡니다. 관련 링크 제목은 GitHub, Demo, Figma, Velog, Portfolio, Other 등 자유롭게 지정할 수 있습니다.
+관리자 이메일은 Supabase Auth에서 이메일/비밀번호 로그인을 허용하고 이메일 확인을 완료해야 합니다. `admin_users` 등록은 Supabase Dashboard SQL Editor 또는 신뢰할 수 있는 관리자 도구에서만 수행하세요. 브라우저에 service role key를 노출하지 마세요.
 
-`npm run build`로 `out/` 정적 사이트를 생성하고 `npm run lint`로 린트를 실행합니다. Markdown 기록은 빌드 시 HTML로 생성되므로 Pages 서버에 Node.js나 파일 시스템 접근이 필요하지 않습니다.
+`.env.local` 예시:
 
-StayCheck, SODAM, T:MATE, ASTERUM POS의 초기 기록은 `content/posts/`에서 확인하고 보완할 수 있습니다. SODAM과 T:MATE의 날짜는 입력된 일정이 없어 임시 날짜로 지정했으니 실제 기록일에 맞게 수정해 주세요.
+```env
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+```
 
-프로필 링크와 이메일은 `https://github.com/Leeyeoseol`, `https://velog.io/@seollyu/posts`, `iyeoseol096@gmail.com`으로 설정되어 있습니다.
+설정 후 `npm run dev`로 실행합니다. 확인 명령은 `npm run lint`, `npm run build`입니다.
 
-## 관리자 로그인
+## 게시글과 파일 관리
 
-`/admin`은 비밀번호를 SHA-256으로 해시해 `NEXT_PUBLIC_ADMIN_PASSWORD_HASH`와 비교합니다. 평문 비밀번호는 소스 코드나 환경 변수에 저장하지 마세요. 로컬에서 `node scripts/hash-admin-password.mjs`를 실행하면 터미널 입력은 화면에 표시하지 않고 해시만 출력합니다. 출력된 64자리 16진수 해시를 GitHub 저장소 **Settings → Secrets and variables → Actions → Variables**의 `ADMIN_PASSWORD_HASH`에 등록하세요. 로컬에서는 `.env.local`의 `NEXT_PUBLIC_ADMIN_PASSWORD_HASH`에 해시를 설정합니다.
+`/admin`에서 관리자 이메일/비밀번호로 로그인해 게시글을 작성·수정·삭제할 수 있습니다. 본문은 Markdown으로 저장하고 입력과 동시에 미리보기를 제공합니다. 업로드 이미지는 `archive-images`, 문서와 영상은 `archive-files` Storage bucket에 저장됩니다. 대표 이미지, 갤러리, 첨부 파일은 업로드 후 게시글에 연결됩니다.
 
-비밀번호 실패가 5회 누적되면 해당 브라우저에서 5분간 잠기며, 로그인 상태는 현재 탭의 `sessionStorage`에 유지됩니다. GitHub Pages는 정적 호스팅이므로 해시와 검증 코드가 브라우저에 전달되고, 브라우저 저장소 기반 잠금은 우회할 수 있습니다. 즉 이는 관리자 UI를 가리는 용도이지 서버 수준의 보안 장치가 아닙니다. 해시로부터 비밀번호를 추측하는 오프라인 공격도 가능하므로 길고 임의적인 비밀번호를 사용하세요. 실제 접근 통제나 무차별 대입 방지가 필요하면 서버 측 인증이 필요합니다.
+`supabase/schema.sql`은 `posts`와 `admin_users` 테이블, `updated_at` trigger, 두 Storage bucket, 공개 게시글 읽기와 관리자 쓰기만 허용하는 RLS 정책을 설정합니다. 공개 anon key는 클라이언트에 포함되므로 접근 제어는 반드시 이 RLS 정책에 의존합니다.
 
-## GitHub Pages 배포
+이번 구현에서는 기존 Markdown 게시글을 자동 이전하지 않습니다. Supabase의 새 `posts` 테이블은 빈 상태로 시작하며, 기존 콘텐츠 이전은 별도 작업입니다. 기존 Markdown/업로드 파일은 이 CMS 코드에서 읽지 않습니다.
 
-프로젝트는 GitHub Pages용 정적 export를 사용합니다. `.github/workflows/nextjs.yml`이 `main` 브랜치에 푸시될 때 Node.js 20으로 `npm ci`와 `npm run build`를 실행하고 `out/`을 Pages에 배포합니다. 저장소의 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 설정해 주세요.
+## 배포
 
-배포 워크플로우는 저장소 하위 경로 `/yeoseol-archive`와 공개 사이트 주소 `https://leeyeoseol.github.io/yeoseol-archive`를 빌드 환경에 설정합니다. Next.js의 `basePath`와 `assetPrefix`는 이 환경 변수에서 설정되며, Markdown의 대표 이미지·본문 이미지·갤러리·첨부 파일 링크에도 하위 경로를 적용합니다.
+GitHub Pages는 정적 호스팅이라 동적 Supabase 게시글 URL과 안전한 관리자 서버 구성을 제공할 수 없습니다. 이 프로젝트는 Vercel에 배포해야 합니다.
+
+1. 저장소를 Vercel 프로젝트에 연결하고 Production 환경변수 `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`를 등록합니다.
+2. GitHub 저장소에 Actions Variables `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`와 Actions Secret `VERCEL_TOKEN`을 등록합니다.
+3. Supabase Authentication의 Site URL 및 Redirect URLs에 배포 도메인과 로컬 주소를 등록합니다.
+4. Supabase SQL Editor에서 `supabase/schema.sql`을 실행하고 관리자 계정을 `admin_users`에 등록합니다.
+5. `main`에 push하면 `.github/workflows/deploy-vercel.yml`이 production 배포를 수행합니다.
+
+Vercel에 저장소를 직접 연결해 자동 배포를 사용한다면 GitHub Actions workflow 대신 Vercel의 Git integration을 사용할 수 있습니다.

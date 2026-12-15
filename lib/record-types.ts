@@ -27,6 +27,7 @@ export type GalleryImage = {
 };
 
 export type ArchiveRecord = {
+  id?: string;
   slug: string;
   title: string;
   date: string;

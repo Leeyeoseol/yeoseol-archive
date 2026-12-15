@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   title: "Archive",
   description: "연도별로 모아보는 개발과 디자인 기록",
 };
+export const dynamic = "force-dynamic";
+
 export default async function ArchivePage() {
   const records = await getRecords();
   return (

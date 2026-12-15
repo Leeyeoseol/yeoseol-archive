@@ -5,6 +5,8 @@ import { getRecords } from "@/lib/records";
 import { formatDate } from "@/lib/record-types";
 import { withBasePath } from "@/lib/site-path";
 
+export const dynamic = "force-dynamic";
+
 export default async function HomePage() {
   const records = (await getRecords()).sort((a, b) => b.date.localeCompare(a.date));
   const latest = records[0];

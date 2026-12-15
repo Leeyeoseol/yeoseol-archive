@@ -1,7 +1,7 @@
 import { getRecords } from "@/lib/records";
 import { siteUrl } from "@/lib/site-path";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
 const xmlEscape = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");

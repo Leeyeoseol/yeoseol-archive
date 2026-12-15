@@ -10,7 +10,10 @@ export function MarkdownContent({ content }: { content: string }) {
         rehypePlugins={[rehypeHighlight]}
         components={{
           img: ({ src, alt }) => {
-            if (typeof src !== "string" || !src.startsWith("/")) return null;
+            if (
+              typeof src !== "string" ||
+              (!src.startsWith("/") && !/^https:\/\//i.test(src))
+            ) return null;
             return (
               <Image
                 src={withBasePath(src)}

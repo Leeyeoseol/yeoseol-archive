@@ -1,12 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { motion } from "framer-motion";
+import { Image as ImageIcon } from "lucide-react";
 import { categories, formatDate } from "@/lib/record-types";
 import type { ArchiveRecord } from "@/lib/record-types";
+import { withBasePath } from "@/lib/site-path";
 
 const featuredTags = ["Frontend", "Design", "Flutter", "React", "Project", "Study", "Award"];
 
@@ -120,25 +123,37 @@ function ArchiveContent({
                     transition={{ duration: 0.28, delay: Math.min(index * 0.035, 0.18) }}
                   >
                     <time dateTime={record.date} className="record-date">{record.date.slice(5).replace("-", ".")}</time>
-                    <div className="record-main">
-                      <Link href={`/article/${record.slug}`} className="record-title">
-                        {record.title}
-                        {record.slug === latestSlug && <span className="new-pill">NEW</span>}
-                      </Link>
-                      <p className="record-excerpt">{record.excerpt}</p>
-                      <div className="record-meta">
-                        <span className="category-label">{record.category}</span>
-                        {record.tags.map((item) => (
-                          <button
-                            type="button"
-                            className="tag-link"
-                            key={item}
-                            onClick={() => { setTag(item); setCategory("All"); }}
-                            aria-label={`${item} 태그 기록만 보기`}
-                          >
-                            #{item}
-                          </button>
-                        ))}
+                    <div className="record-main has-thumbnail">
+                      {record.thumbnail ? (
+                        <Image
+                          className="record-thumbnail"
+                          src={withBasePath(record.thumbnail)}
+                          alt=""
+                          width={144}
+                          height={96}
+                          unoptimized
+                        />
+                      ) : <span className="record-thumbnail-placeholder" aria-hidden="true"><ImageIcon size={15} /></span>}
+                      <div className="record-main-copy">
+                        <Link href={`/article/${record.slug}`} className="record-title">
+                          {record.title}
+                          {record.slug === latestSlug && <span className="new-pill">NEW</span>}
+                        </Link>
+                        <p className="record-excerpt">{record.excerpt}</p>
+                        <div className="record-meta">
+                          <span className="category-label">{record.category}</span>
+                          {record.tags.map((item) => (
+                            <button
+                              type="button"
+                              className="tag-link"
+                              key={item}
+                              onClick={() => { setTag(item); setCategory("All"); }}
+                              aria-label={`${item} 태그 기록만 보기`}
+                            >
+                              #{item}
+                            </button>
+                          ))}
+                        </div>
                       </div>
                     </div>
                     <span className="row-full-date">{formatDate(record.date)}</span>
