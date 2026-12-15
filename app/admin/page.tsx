@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { AdminRecordEditor } from "@/components/admin-record-editor";
+import { AdminPasswordGate } from "@/components/admin-password-gate";
 import { getRecords } from "@/lib/records";
 
 export default async function AdminPage() {
@@ -14,7 +14,7 @@ export default async function AdminPage() {
           <h1>관리자<span className="heading-period">.</span></h1>
         </div>
       </div>
-      <AdminRecordEditor records={records} />
+      <AdminPasswordGate records={records} />
     </section>
   );
 }

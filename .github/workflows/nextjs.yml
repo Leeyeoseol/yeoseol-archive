@@ -20,6 +20,7 @@ jobs:
     env:
       NEXT_PUBLIC_BASE_PATH: /yeoseol-archive
       NEXT_PUBLIC_SITE_URL: https://leeyeoseol.github.io/yeoseol-archive
+      NEXT_PUBLIC_ADMIN_PASSWORD_HASH: ${{ vars.ADMIN_PASSWORD_HASH }}
       NEXT_TELEMETRY_DISABLED: 1
     steps:
       - name: Checkout
@@ -33,6 +34,12 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Install dependencies
         run: npm ci
+      - name: Validate admin password hash
+        run: |
+          if [[ ! "$NEXT_PUBLIC_ADMIN_PASSWORD_HASH" =~ ^[a-fA-F0-9]{64}$ ]]; then
+            echo "::error::Set the ADMIN_PASSWORD_HASH repository variable to a 64-character SHA-256 hex digest."
+            exit 1
+          fi
       - name: Build static site
         run: npm run build
       - name: Upload Pages artifact

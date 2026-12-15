@@ -58,6 +58,12 @@ StayCheck, SODAM, T:MATE, ASTERUM POS의 초기 기록은 `content/posts/`에서
 
 프로필 링크와 이메일은 `https://github.com/Leeyeoseol`, `https://velog.io/@seollyu/posts`, `iyeoseol096@gmail.com`으로 설정되어 있습니다.
 
+## 관리자 로그인
+
+`/admin`은 비밀번호를 SHA-256으로 해시해 `NEXT_PUBLIC_ADMIN_PASSWORD_HASH`와 비교합니다. 평문 비밀번호는 소스 코드나 환경 변수에 저장하지 마세요. 로컬에서 `node scripts/hash-admin-password.mjs`를 실행하면 터미널 입력은 화면에 표시하지 않고 해시만 출력합니다. 출력된 64자리 16진수 해시를 GitHub 저장소 **Settings → Secrets and variables → Actions → Variables**의 `ADMIN_PASSWORD_HASH`에 등록하세요. 로컬에서는 `.env.local`의 `NEXT_PUBLIC_ADMIN_PASSWORD_HASH`에 해시를 설정합니다.
+
+비밀번호 실패가 5회 누적되면 해당 브라우저에서 5분간 잠기며, 로그인 상태는 현재 탭의 `sessionStorage`에 유지됩니다. GitHub Pages는 정적 호스팅이므로 해시와 검증 코드가 브라우저에 전달되고, 브라우저 저장소 기반 잠금은 우회할 수 있습니다. 즉 이는 관리자 UI를 가리는 용도이지 서버 수준의 보안 장치가 아닙니다. 해시로부터 비밀번호를 추측하는 오프라인 공격도 가능하므로 길고 임의적인 비밀번호를 사용하세요. 실제 접근 통제나 무차별 대입 방지가 필요하면 서버 측 인증이 필요합니다.
+
 ## GitHub Pages 배포
 
 프로젝트는 GitHub Pages용 정적 export를 사용합니다. `.github/workflows/nextjs.yml`이 `main` 브랜치에 푸시될 때 Node.js 20으로 `npm ci`와 `npm run build`를 실행하고 `out/`을 Pages에 배포합니다. 저장소의 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 설정해 주세요.

@@ -261,6 +261,13 @@ button { color: inherit; }
 .admin-heading .back-link { margin-bottom: 37px; }
 .admin-heading .eyebrow { margin: 0 0 7px; }
 .admin-heading h1 { font-size: 48px; }
+.admin-auth-card { max-width: 360px; padding: 22px 0; border-top: 1px solid var(--line); }
+.admin-auth-card > p:first-child { margin: 0 0 17px; color: var(--muted); font-size: 12px; }
+.admin-auth-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+.admin-password-form { display: flex; align-items: center; gap: 9px; }
+.admin-password-form input { flex: 1; min-width: 0; height: 42px; padding: 0 11px; border: 1px solid var(--line); border-radius: 9px; outline: 0; background: var(--bg); color: var(--fg); font-size: 13px; }
+.admin-password-form input:focus { border-color: #9dc9f7; }
+.admin-password-form .primary-button { flex: 0 0 auto; }
 .text-button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 0; border: 0; background: transparent; color: var(--muted); font-size: 11px; cursor: pointer; }
 .text-button:hover { color: var(--fg); }
 .status-message { margin: 0 0 15px; font-size: 12px; }
