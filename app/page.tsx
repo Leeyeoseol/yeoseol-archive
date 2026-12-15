@@ -3,8 +3,7 @@ import Image from "next/image";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { getRecords } from "@/lib/records";
 import { formatDate } from "@/lib/record-types";
-
-export const dynamic = "force-dynamic";
+import { withBasePath } from "@/lib/site-path";
 
 export default async function HomePage() {
   const records = (await getRecords()).sort((a, b) => b.date.localeCompare(a.date));
@@ -26,7 +25,7 @@ export default async function HomePage() {
             <p className="intro-copy">공부한 것, 만든 것,<br />그리고 그 과정에서 배운 것을 기록합니다.</p>
           </div>
           <div className="hero-visual">
-            <Image src="/images/hero-object.svg" alt="기록과 연결을 상징하는 크롬 아카이브 오브젝트" width={620} height={620} priority />
+            <Image src={withBasePath("/images/hero-object.svg")} alt="기록과 연결을 상징하는 크롬 아카이브 오브젝트" width={620} height={620} priority />
             <span>DESIGN · BUILD · REFLECT</span>
           </div>
         </div>

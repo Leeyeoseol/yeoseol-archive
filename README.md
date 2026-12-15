@@ -52,8 +52,14 @@ gallery:
 
 카테고리는 `Development`, `Design`, `Project`, `Study`, `Life`, `ETC` 중 하나를 사용합니다. 대표 이미지, 본문 이미지, 갤러리 이미지는 `public/images/posts/<slug>/`에, 첨부 파일은 `public/files/posts/<slug>/`에 둡니다. 관련 링크 제목은 GitHub, Demo, Figma, Velog, Portfolio, Other 등 자유롭게 지정할 수 있습니다.
 
-`npm run build`로 프로덕션 빌드를 확인하고 `npm run lint`로 린트를 실행합니다. 기록 파일은 배포 시 서버 파일 추적에 포함됩니다.
+`npm run build`로 `out/` 정적 사이트를 생성하고 `npm run lint`로 린트를 실행합니다. Markdown 기록은 빌드 시 HTML로 생성되므로 Pages 서버에 Node.js나 파일 시스템 접근이 필요하지 않습니다.
 
 StayCheck, SODAM, T:MATE, ASTERUM POS의 초기 기록은 `content/posts/`에서 확인하고 보완할 수 있습니다. SODAM과 T:MATE의 날짜는 입력된 일정이 없어 임시 날짜로 지정했으니 실제 기록일에 맞게 수정해 주세요.
 
 프로필 링크와 이메일은 `https://github.com/Leeyeoseol`, `https://velog.io/@seollyu/posts`, `iyeoseol096@gmail.com`으로 설정되어 있습니다.
+
+## GitHub Pages 배포
+
+프로젝트는 GitHub Pages용 정적 export를 사용합니다. `.github/workflows/nextjs.yml`이 `main` 브랜치에 푸시될 때 Node.js 20으로 `npm ci`와 `npm run build`를 실행하고 `out/`을 Pages에 배포합니다. 저장소의 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 설정해 주세요.
+
+배포 워크플로우는 저장소 하위 경로 `/yeoseol-archive`와 공개 사이트 주소 `https://leeyeoseol.github.io/yeoseol-archive`를 빌드 환경에 설정합니다. Next.js의 `basePath`와 `assetPrefix`는 이 환경 변수에서 설정되며, Markdown의 대표 이미지·본문 이미지·갤러리·첨부 파일 링크에도 하위 경로를 적용합니다.

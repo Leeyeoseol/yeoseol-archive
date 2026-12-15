@@ -1,6 +1,7 @@
 import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 import rehypeHighlight from "rehype-highlight";
+import { withBasePath } from "@/lib/site-path";
 
 export function MarkdownContent({ content }: { content: string }) {
   return (
@@ -12,7 +13,7 @@ export function MarkdownContent({ content }: { content: string }) {
             if (typeof src !== "string" || !src.startsWith("/")) return null;
             return (
               <Image
-                src={src}
+                src={withBasePath(src)}
                 alt={alt ?? ""}
                 width={1200}
                 height={800}

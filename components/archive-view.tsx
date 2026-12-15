@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { categories, formatDate } from "@/lib/record-types";
@@ -9,14 +10,14 @@ import type { ArchiveRecord } from "@/lib/record-types";
 
 const featuredTags = ["Frontend", "Design", "Flutter", "React", "Project", "Study", "Award"];
 
-export function ArchiveView({
+function ArchiveContent({
   records,
   latestSlug,
-  initialTag = "",
+  initialTag,
 }: {
   records: ArchiveRecord[];
   latestSlug: string;
-  initialTag?: string;
+  initialTag: string;
 }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
@@ -154,5 +155,23 @@ export function ArchiveView({
         </div>
       )}
     </section>
+  );
+}
+
+export function ArchiveView({
+  records,
+  latestSlug,
+}: {
+  records: ArchiveRecord[];
+  latestSlug: string;
+}) {
+  const searchParams = useSearchParams();
+  return (
+    <ArchiveContent
+      key={searchParams.toString()}
+      records={records}
+      latestSlug={latestSlug}
+      initialTag={searchParams.get("tag") ?? ""}
+    />
   );
 }

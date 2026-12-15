@@ -4,8 +4,7 @@ import "./globals.css";
 import { Sidebar } from "@/components/sidebar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Footer } from "@/components/footer";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://record-archive.example";
+import { siteUrl } from "@/lib/site-path";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

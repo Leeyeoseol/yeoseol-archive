@@ -3,7 +3,6 @@ import Link from "next/link";
 import { getRecords } from "@/lib/records";
 
 export const metadata: Metadata = { title: "Projects", description: "기록으로 남긴 프로젝트 모음" };
-export const dynamic = "force-dynamic";
 
 export default async function ProjectsPage() {
   const projects = (await getRecords()).filter((record) => record.category === "Project");

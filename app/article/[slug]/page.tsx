@@ -7,11 +7,11 @@ import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-rea
 import { MarkdownContent } from "@/components/markdown-content";
 import { getRecords } from "@/lib/records";
 import { formatDate } from "@/lib/record-types";
+import { withBasePath } from "@/lib/site-path";
 import type { ArchiveRecord } from "@/lib/record-types";
 
-export const dynamic = "force-dynamic";
-
 type PageProps = { params: Promise<{ slug: string }> };
+export const dynamicParams = false;
 
 function DetailSection({
   title,
@@ -47,7 +47,7 @@ function RecordResources({ record }: { record: ArchiveRecord }) {
           <div className="record-gallery">
             {record.gallery.map((image) => (
               <figure key={`${image.src}-${image.alt}`}>
-                <Image src={image.src} alt={image.alt} width={1200} height={800} unoptimized />
+                <Image src={withBasePath(image.src)} alt={image.alt} width={1200} height={800} unoptimized />
                 {image.alt && <figcaption>{image.alt}</figcaption>}
               </figure>
             ))}
@@ -58,7 +58,7 @@ function RecordResources({ record }: { record: ArchiveRecord }) {
         <DetailSection title={record.category === "Project" ? "Files" : "Attachments"}>
           <div className="attachment-list">
             {record.files.map((file) => (
-              <a href={file.url} key={`${file.name}-${file.url}`} download>
+              <a href={withBasePath(file.url)} key={`${file.name}-${file.url}`} download>
                 <span><ArrowDownToLine size={15} />{file.name}</span>
                 <span className="download-label">Download <ArrowUpRight size={12} /></span>
               </a>
@@ -68,6 +68,11 @@ function RecordResources({ record }: { record: ArchiveRecord }) {
       )}
     </>
   );
+}
+
+export async function generateStaticParams() {
+  const records = await getRecords();
+  return records.map((record) => ({ slug: record.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -84,7 +89,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: "article",
       publishedTime: record.date,
       tags: record.tags,
-      images: record.thumbnail ? [record.thumbnail] : undefined,
+      images: record.thumbnail ? [withBasePath(record.thumbnail)] : undefined,
     },
   };
 }
@@ -106,7 +111,7 @@ export default async function ArticlePage({ params }: PageProps) {
         <h1>{record.title}</h1>
         {record.category !== "Project" && <p className="article-excerpt">{record.excerpt}</p>}
         <div className="article-tags">{record.tags.map((tag) => <Link key={tag} href={`/archive?tag=${encodeURIComponent(tag)}#archive`}>#{tag}</Link>)}</div>
-        {record.thumbnail && <Image className="article-cover" src={record.thumbnail} alt={`${record.title} 대표 이미지`} width={1200} height={800} unoptimized />}
+        {record.thumbnail && <Image className="article-cover" src={withBasePath(record.thumbnail)} alt={`${record.title} 대표 이미지`} width={1200} height={800} unoptimized />}
       </header>
       {record.category === "Project" && (
         <DetailSection title="Project Overview">

@@ -3,8 +3,6 @@ import { ArrowLeft } from "lucide-react";
 import { AdminRecordEditor } from "@/components/admin-record-editor";
 import { getRecords } from "@/lib/records";
 
-export const dynamic = "force-dynamic";
-
 export default async function AdminPage() {
   const records = await getRecords();
   return (

@@ -1,6 +1,8 @@
 import { getRecords } from "@/lib/records";
+import { siteUrl } from "@/lib/site-path";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://record-archive.example";
+export const dynamic = "force-static";
+
 const xmlEscape = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 
@@ -9,8 +11,8 @@ export async function GET() {
   const items = records.map((record) => `
     <item>
       <title>${xmlEscape(record.title)}</title>
-      <link>${siteUrl}/article/${encodeURIComponent(record.slug)}</link>
-      <guid>${siteUrl}/article/${encodeURIComponent(record.slug)}</guid>
+      <link>${siteUrl}/article/${encodeURIComponent(record.slug)}/</link>
+      <guid>${siteUrl}/article/${encodeURIComponent(record.slug)}/</guid>
       <pubDate>${new Date(`${record.date}T00:00:00Z`).toUTCString()}</pubDate>
       <description>${xmlEscape(record.excerpt)}</description>
       <category>${xmlEscape(record.category)}</category>
