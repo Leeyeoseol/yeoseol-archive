@@ -179,7 +179,7 @@ button { color: inherit; }
 .site-footer nav a:hover, .admin-link:hover { color: var(--fg); }
 .admin-link { margin-left: auto; font-size: 9px; color: #aaaab0; }
 
-.article-page { max-width: 720px !important; padding: 44px 0 90px; }
+.article-page { max-width: 760px !important; padding: 44px 0 90px; }
 .back-link { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; transition: color .2s; }
 .back-link:hover { color: var(--fg); }
 .article-header { padding: 56px 0 39px; border-bottom: 1px solid var(--line); }
@@ -190,22 +190,25 @@ button { color: inherit; }
 .article-tags { display: flex; gap: 11px; flex-wrap: wrap; }
 .article-tags a { color: var(--accent); font-size: 11px; }
 .article-cover { display: block; width: 100%; max-height: 440px; margin-top: 30px; border: 1px solid var(--line); border-radius: 12px; object-fit: cover; }
-.prose { padding: 38px 0 55px; font-size: 15px; line-height: 1.95; color: var(--fg); overflow-wrap: anywhere; }
+.prose { padding: 42px 0 60px; font-size: 16px; line-height: 1.9; color: var(--fg); overflow-wrap: anywhere; }
 .prose > :first-child { margin-top: 0; }
-.prose h2, .prose h3 { margin: 2em 0 .7em; line-height: 1.35; letter-spacing: -.04em; }
-.prose h2 { font-size: 23px; }
-.prose h3 { font-size: 18px; }
-.prose p { margin: 1.15em 0; }
+.prose h1, .prose h2, .prose h3, .prose h4 { line-height: 1.4; letter-spacing: -.035em; word-break: keep-all; }
+.prose h1 { margin: 0 0 1.1em; font-size: clamp(26px, 4vw, 34px); font-weight: 620; }
+.prose h2, .prose h3 { margin: 2.25em 0 .8em; }
+.prose h2 { padding-bottom: .42em; border-bottom: 1px solid var(--line); font-size: 25px; font-weight: 600; }
+.prose h3 { font-size: 19px; font-weight: 600; }
+.prose h4 { margin: 1.8em 0 .65em; font-size: 16px; font-weight: 600; }
+.prose p { margin: 1.25em 0; }
 .prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .prose ul, .prose ol { padding-left: 1.5em; }
-.prose li { padding-left: .3em; margin: .35em 0; }
+.prose li { padding-left: .3em; margin: .5em 0; }
 .prose table { display: block; width: 100%; max-width: 100%; overflow-x: auto; border-collapse: collapse; border-spacing: 0; font-size: .92em; }
 .prose th, .prose td { min-width: 100px; padding: 9px 12px; border: 1px solid var(--line); text-align: left; }
 .prose th { background: var(--subtle); font-weight: 600; }
 .prose tr:nth-child(even) td { background: color-mix(in srgb, var(--subtle) 55%, transparent); }
 .prose input[type="checkbox"] { margin: 0 .45em 0 0; accent-color: var(--accent); vertical-align: middle; }
 .prose li:has(> input[type="checkbox"]) { list-style: none; }
-.prose blockquote { margin: 1.5em 0; padding: 2px 0 2px 17px; border-left: 2px solid var(--line); color: var(--muted); }
+.prose blockquote { margin: 1.6em 0; padding: 10px 16px; border-left: 2px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--subtle); color: var(--muted); }
 .prose :not(pre) > code { padding: 2px 5px; border-radius: 5px; background: var(--subtle); font-size: .88em; }
 .prose pre { padding: 18px; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #17191f; color: #e5e7eb; font-size: 12px; line-height: 1.65; }
 .prose pre code { background: transparent; }
@@ -220,7 +223,7 @@ button { color: inherit; }
 .detail-section h2 { margin: 0 0 14px; color: var(--muted); font-size: 10px; font-weight: 650; letter-spacing: 1.15px; text-transform: uppercase; }
 .detail-section-content { font-size: 13px; line-height: 1.8; }
 .detail-section-content > p { margin: 0; }
-.detail-section-content .prose { padding: 0; font-size: 13px; }
+.detail-section-content .prose { padding: 0; font-size: 16px; line-height: 1.9; }
 .detail-section-content .prose > :first-child { margin-top: 0; }
 .project-period { margin-top: 13px !important; color: var(--muted); font-size: 11px; }
 .project-period span { margin-left: 9px; color: var(--fg); }
@@ -398,7 +401,10 @@ button { color: inherit; }
   .admin-link { margin-left: auto; }
   .article-page { padding-top: 30px; }
   .article-header { padding-top: 42px; }
-  .prose { font-size: 14px; }
+  .prose { padding-top: 32px; font-size: 15px; line-height: 1.85; }
+  .prose h2 { font-size: 22px; }
+  .prose h3 { font-size: 18px; }
+  .detail-section-content .prose { font-size: 15px; }
   .record-gallery { grid-template-columns: 1fr; }
   .admin-toolbar { align-items: flex-start; flex-direction: column; gap: 0; }
   .admin-file-name { display: none; }
