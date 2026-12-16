@@ -45,6 +45,13 @@ create table if not exists public.posts (
   updated_at timestamptz not null default now()
 );
 
+create table if not exists public.post_likes (
+  post_id uuid not null references public.posts (id) on delete cascade,
+  visitor_id uuid not null,
+  created_at timestamptz not null default now(),
+  primary key (post_id, visitor_id)
+);
+
 grant select on public.posts to anon, authenticated;
 grant insert, update, delete on public.posts to authenticated;
 grant select on public.admin_users to authenticated;
@@ -67,6 +74,60 @@ for each row execute function public.set_updated_at();
 
 alter table public.admin_users enable row level security;
 alter table public.posts enable row level security;
+alter table public.post_likes enable row level security;
+
+revoke all on table public.post_likes from public, anon, authenticated;
+
+create or replace function public.get_post_like_state(p_post_id uuid, p_visitor_id uuid)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select jsonb_build_object(
+    'count', count(*),
+    'liked', coalesce(bool_or(visitor_id = p_visitor_id), false)
+  )
+  from public.post_likes
+  where post_id = p_post_id;
+$$;
+
+create or replace function public.toggle_post_like(p_post_id uuid, p_visitor_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  removed_count integer;
+begin
+  delete from public.post_likes
+  where post_id = p_post_id
+    and visitor_id = p_visitor_id;
+  get diagnostics removed_count = row_count;
+
+  if removed_count = 0 then
+    insert into public.post_likes (post_id, visitor_id)
+    values (p_post_id, p_visitor_id)
+    on conflict (post_id, visitor_id) do nothing;
+  end if;
+
+  return (
+    select jsonb_build_object(
+      'count', count(*),
+      'liked', coalesce(bool_or(visitor_id = p_visitor_id), false)
+    )
+    from public.post_likes
+    where post_id = p_post_id
+  );
+end;
+$$;
+
+revoke all on function public.get_post_like_state(uuid, uuid) from public;
+revoke all on function public.toggle_post_like(uuid, uuid) from public;
+grant execute on function public.get_post_like_state(uuid, uuid) to anon, authenticated;
+grant execute on function public.toggle_post_like(uuid, uuid) to anon, authenticated;
 
 drop policy if exists "Admins can read their own membership" on public.admin_users;
 create policy "Admins can read their own membership"

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUpRight, Image as ImageIcon } from "lucide-react";
+import { ArticleLikeButton } from "@/components/article-like-button";
 import { ArticleShare } from "@/components/article-share";
 import { getMarkdownHeadings, MarkdownContent } from "@/components/markdown-content";
 import { getRecords } from "@/lib/records";
@@ -113,12 +114,13 @@ export default async function ArticlePage({ params }: PageProps) {
     found: Boolean(record),
   });
   if (!record) notFound();
+  if (!record.id) throw new Error("게시글 ID가 없어 좋아요 기능을 초기화하지 못했습니다.");
 
   records.sort((a, b) => b.date.localeCompare(a.date));
   const index = records.findIndex((item) => item.id === record.id);
   const newer = index > 0 ? records[index - 1] : undefined;
   const older = index >= 0 ? records[index + 1] : undefined;
-  const markdownSections = record.category === "Project"
+  const markdownSections: { prefix: string; content: string }[] = record.category === "Project"
     ? [
         ...(record.developmentProcess ? [{ prefix: "process", content: record.developmentProcess }] : []),
         { prefix: "body", content: record.content },
@@ -134,6 +136,7 @@ export default async function ArticlePage({ params }: PageProps) {
       <Link href="/archive" className="back-link"><ArrowLeft size={15} /> 모든 기록</Link>
       <div className={`article-layout${tocHeadings.length ? "" : " no-toc"}`}>
         <aside className="article-reading-rail" aria-label="글 도구">
+          <ArticleLikeButton postId={record.id} />
           <ArticleShare title={record.title} />
         </aside>
         <div className="article-main">

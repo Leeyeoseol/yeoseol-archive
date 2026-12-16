@@ -39,7 +39,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
 
 `/admin`에서 관리자 이메일/비밀번호로 로그인해 게시글을 작성·수정·삭제할 수 있습니다. 본문은 Markdown으로 저장하고 입력과 동시에 미리보기를 제공합니다. 업로드 이미지는 `archive-images`, 문서와 영상은 `archive-files` Storage bucket에 저장됩니다. 대표 이미지, 갤러리, 첨부 파일은 업로드 후 게시글에 연결됩니다.
 
-`supabase/schema.sql`은 `posts`와 `admin_users` 테이블, `updated_at` trigger, 두 Storage bucket, 공개 게시글 읽기와 관리자 쓰기만 허용하는 RLS 정책을 설정합니다. 공개 anon key는 클라이언트에 포함되므로 접근 제어는 반드시 이 RLS 정책에 의존합니다.
+`supabase/schema.sql`은 `posts`, `admin_users`, `post_likes` 테이블, `updated_at` trigger, 두 Storage bucket, 공개 게시글 읽기와 관리자 쓰기만 허용하는 RLS 정책을 설정합니다. 상세 글의 하트는 브라우저별 익명 UUID를 사용해 Supabase에 저장되며, 같은 브라우저에서는 글마다 한 번만 좋아요를 누르거나 취소할 수 있습니다. 브라우저 저장소를 지우면 새 방문자로 취급됩니다. 좋아요 테이블은 직접 접근할 수 없고 전용 RPC 함수만 허용합니다. 공개 anon key는 클라이언트에 포함되므로 접근 제어는 반드시 RLS와 함수 권한에 의존합니다.
 
 이번 구현에서는 기존 Markdown 게시글을 자동 이전하지 않습니다. Supabase의 새 `posts` 테이블은 빈 상태로 시작하며, 기존 콘텐츠 이전은 별도 작업입니다. 기존 Markdown/업로드 파일은 이 CMS 코드에서 읽지 않습니다.
 
@@ -50,7 +50,7 @@ GitHub Pages는 정적 호스팅이라 동적 Supabase 게시글 URL과 안전�
 1. 저장소를 Vercel 프로젝트에 연결하고 Production 환경변수 `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`를 등록합니다.
 2. GitHub 저장소에 Actions Variables `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`와 Actions Secret `VERCEL_TOKEN`을 등록합니다.
 3. Supabase Authentication의 Site URL 및 Redirect URLs에 배포 도메인과 로컬 주소를 등록합니다.
-4. Supabase SQL Editor에서 `supabase/schema.sql`을 실행하고 관리자 계정을 `admin_users`에 등록합니다.
+4. Supabase SQL Editor에서 `supabase/schema.sql`을 실행하고 관리자 계정을 `admin_users`에 등록합니다. 기존 프로젝트에 하트 기능을 추가하는 경우에도 schema 파일을 다시 실행해 좋아요 테이블과 RPC 함수를 적용합니다.
 5. `main`에 push하면 `.github/workflows/deploy-vercel.yml`이 production 배포를 수행합니다.
 
 Vercel에 저장소를 직접 연결해 자동 배포를 사용한다면 GitHub Actions workflow 대신 Vercel의 Git integration을 사용할 수 있습니다.
