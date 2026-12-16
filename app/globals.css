@@ -199,6 +199,12 @@ button { color: inherit; }
 .prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .prose ul, .prose ol { padding-left: 1.5em; }
 .prose li { padding-left: .3em; margin: .35em 0; }
+.prose table { display: block; width: 100%; max-width: 100%; overflow-x: auto; border-collapse: collapse; border-spacing: 0; font-size: .92em; }
+.prose th, .prose td { min-width: 100px; padding: 9px 12px; border: 1px solid var(--line); text-align: left; }
+.prose th { background: var(--subtle); font-weight: 600; }
+.prose tr:nth-child(even) td { background: color-mix(in srgb, var(--subtle) 55%, transparent); }
+.prose input[type="checkbox"] { margin: 0 .45em 0 0; accent-color: var(--accent); vertical-align: middle; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; }
 .prose blockquote { margin: 1.5em 0; padding: 2px 0 2px 17px; border-left: 2px solid var(--line); color: var(--muted); }
 .prose :not(pre) > code { padding: 2px 5px; border-radius: 5px; background: var(--subtle); font-size: .88em; }
 .prose pre { padding: 18px; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #17191f; color: #e5e7eb; font-size: 12px; line-height: 1.65; }
