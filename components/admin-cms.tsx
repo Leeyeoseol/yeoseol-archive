@@ -331,9 +331,9 @@ export function AdminCms() {
   }
 
   async function uploadAsset(file: File, bucket: "archive-images" | "archive-files") {
-    const slug = slugify(draft.slug || draft.title) || "draft";
+    const slug = (slugify(draft.slug || draft.title).replace(/[^a-z0-9_-]/g, "") || "record");
     const extension = file.name.match(/\.([a-z0-9]{1,10})$/i)?.[1].toLowerCase() ?? "bin";
-    const path = `${slug}/${crypto.randomUUID()}.${extension}`;
+    const path = `${slug}/${crypto.randomUUID()}-${extension}`;
     const supabase = getSupabaseBrowserClient();
     const { data: { session }, error: sessionError } = await supabase.auth.getSession();
     if (sessionError) {
